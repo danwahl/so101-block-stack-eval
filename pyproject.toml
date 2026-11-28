@@ -18,13 +18,26 @@ dependencies = [
 
 [project.optional-dependencies]
 # The VLA checkpoints run through the SO-ARM plugin's `lerobot` policy, on the lerobot
-# commit they were trained and scored with.
-vla = ["inspect-robots-so101[lerobot]", "lerobot[smolvla,vla_jepa,lawam]"]
+# commit they are scored with.
+vla = [
+    "inspect-robots-so101[lerobot]",
+    # G0.5's saved preprocessor builds its prompt recipe with `datasets`, which `dataset` adds.
+    "lerobot[smolvla,vla_jepa,lawam,dm05,g05,dataset]",
+    # G0.5's Gated DeltaNet layers fall back to a slow PyTorch kernel without it.
+    "flash-linear-attention",
+]
 
 [tool.uv]
-# The model stack the VLA checkpoints were trained with, so a score moves only with the
+# The model stack the VLA checkpoints are scored with, so a score moves only with the
 # harness. Inert unless the vla extra is installed.
-constraint-dependencies = ["transformers==5.5.4", "peft==0.20.0", "accelerate==1.14.0"]
+constraint-dependencies = ["transformers==5.22.2", "peft==0.20.0", "accelerate==1.14.0"]
+# The SO-ARM plugin caps lerobot below 0.7 until its seam CI has run against it; every
+# lerobot import the plugin makes for inference resolves in 0.7.1. An override replaces
+# every requirement on lerobot, lerobot's references to its own extras included, so it names
+# each extra the requirements above reach.
+override-dependencies = [
+    "lerobot[feetech,serial-motors,pyserial-dep,rustypot-dep,smolvla,vla_jepa,lawam,dm05,g05,dataset,av-dep,transformers-dep,accelerate-dep,diffusers-dep]>=0.5",
+]
 
 [tool.uv.sources]
 # The agent plugin's custom tools (`LLMAgentPolicy(tools=...)`) are unreleased, so it comes
@@ -35,8 +48,8 @@ inspect-robots-agent = { git = "https://github.com/danwahl/inspect-robots", subd
 # Loads LoRA checkpoints and their camera renaming, which are on the fork's main but
 # unreleased; uv.lock records the commit.
 inspect-robots-so101 = { git = "https://github.com/danwahl/inspect-robots-so101" }
-# LaWAM landed after lerobot 0.6.1, so the VLAs pin the commit they were trained on.
-lerobot = { git = "https://github.com/huggingface/lerobot", rev = "f5c9bc02137c331b009eccd44ece6f11b62187a8" }
+# The VLAs pin the lerobot commit DM0.5 and G0.5 were trained on.
+lerobot = { git = "https://github.com/huggingface/lerobot", rev = "e6ffde60312365c5452c46189a26872483943154" }
 evalib = { git = "https://github.com/danwahl/evalib", tag = "v0.2.2" }
 
 # Installed so Inspect Robots finds these by name without importing them first.

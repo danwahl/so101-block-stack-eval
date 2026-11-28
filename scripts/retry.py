@@ -93,6 +93,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("log", type=Path, help="an Inspect Robots eval log")
     parser.add_argument(
+        "--provider", help="the OpenRouter provider the log's run was pinned to (run.py --provider)"
+    )
+    parser.add_argument(
         "--keep", action="append", default=[], help="an errored scene to keep as logged"
     )
     args = parser.parse_args()
@@ -131,6 +134,8 @@ def main():
             max_llm_calls=config["max_llm_calls"],
             effort=config["effort"],
             locate=bool(config["tools"]),
+            image_horizon=config["image_horizon"],
+            provider=args.provider,
         )
         if as_json(dataclasses.asdict(policy.config)) != as_json(config):
             raise SystemExit(f"{args.log}: the policy differs from the log's")
