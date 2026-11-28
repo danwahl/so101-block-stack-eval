@@ -56,13 +56,13 @@
  },
  "rows": [
   {
-   "name": "claude-opus-5-5",
+   "name": "claude-fable-5-2",
    "kind": "model",
    "scores": {
     "standing": {
-     "value": 0.88,
-     "lo": 0.78,
-     "hi": 0.96
+     "value": 0.98,
+     "lo": 0.94,
+     "hi": 1.0
     },
     "lifted": {
      "value": 1.0,
@@ -70,29 +70,73 @@
      "hi": 1.0
     },
     "cost": {
-     "value": 0.237051952,
-     "lo": 0.18755348040000003,
-     "hi": 0.2925805771
+     "value": 0.280817956,
+     "lo": 0.25849957810000007,
+     "hi": 0.3040913407
     },
     "calls": {
-     "value": 17.86,
-     "lo": 15.06,
-     "hi": 21.060999999999996
+     "value": 15.78,
+     "lo": 14.8595,
+     "hi": 16.720499999999998
     },
     "tokens_in": {
-     "value": 136590.24,
-     "lo": 97057.98000000001,
-     "hi": 182857.5825
+     "value": 139512.24,
+     "lo": 126215.603,
+     "hi": 153531.2715
     },
     "tokens_out": {
-     "value": 2875.6,
-     "lo": 2273.015,
-     "hi": 3568.0434999999998
+     "value": 3246.8,
+     "lo": 2944.4305,
+     "hi": 3564.8505
     },
     "minutes": {
-     "value": 1.0065871613820394,
-     "lo": 0.8137308594942094,
-     "hi": 1.2328499240974586
+     "value": 0.8671798448562623,
+     "lo": 0.7944748687346777,
+     "hi": 0.9491621418913203
+    }
+   },
+   "info": {
+    "provider": "anthropic"
+   }
+  },
+  {
+   "name": "claude-opus-5-5",
+   "kind": "model",
+   "scores": {
+    "standing": {
+     "value": 0.9,
+     "lo": 0.8,
+     "hi": 0.98
+    },
+    "lifted": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0
+    },
+    "cost": {
+     "value": 0.18736720399999998,
+     "lo": 0.13735739710000006,
+     "hi": 0.25571651519999994
+    },
+    "calls": {
+     "value": 18.72,
+     "lo": 15.259500000000001,
+     "hi": 23.160999999999998
+    },
+    "tokens_in": {
+     "value": 273740.22,
+     "lo": 159410.8105,
+     "hi": 430283.70650000003
+    },
+    "tokens_out": {
+     "value": 2988.6,
+     "lo": 2297.1615,
+     "hi": 3918.0705
+    },
+    "minutes": {
+     "value": 0.6713905895551047,
+     "lo": 0.5052011281291644,
+     "hi": 0.894606527874867
     }
    },
    "info": {
@@ -138,6 +182,25 @@
    }
   },
   {
+   "name": "g0.5",
+   "kind": "model",
+   "scores": {
+    "standing": {
+     "value": 0.64,
+     "lo": 0.5,
+     "hi": 0.76
+    },
+    "lifted": {
+     "value": 0.94,
+     "lo": 0.86,
+     "hi": 1.0
+    }
+   },
+   "info": {
+    "provider": "galaxea"
+   }
+  },
+  {
    "name": "lawam",
    "kind": "model",
    "scores": {
@@ -161,9 +224,9 @@
    "kind": "model",
    "scores": {
     "standing": {
-     "value": 0.52,
-     "lo": 0.39950000000000047,
-     "hi": 0.66
+     "value": 0.56,
+     "lo": 0.44,
+     "hi": 0.68
     },
     "lifted": {
      "value": 0.92,
@@ -171,29 +234,73 @@
      "hi": 0.98
     },
     "cost": {
-     "value": 0.23371134199999996,
-     "lo": 0.17822986704999996,
-     "hi": 0.2912328782
+     "value": 0.20665805200000004,
+     "lo": 0.1602567733,
+     "hi": 0.26406287009999996
     },
     "calls": {
-     "value": 29.0,
-     "lo": 23.3775,
-     "hi": 34.741
+     "value": 32.06,
+     "lo": 26.56,
+     "hi": 38.702
     },
     "tokens_in": {
-     "value": 336394.34,
-     "lo": 240106.94850000006,
-     "hi": 443340.454
+     "value": 738147.72,
+     "lo": 533383.4365000001,
+     "hi": 998943.28
     },
     "tokens_out": {
-     "value": 5743.24,
-     "lo": 4382.6575,
-     "hi": 7208.6505
+     "value": 6376.76,
+     "lo": 5004.275,
+     "hi": 8001.1275
     },
     "minutes": {
-     "value": 1.621804824988047,
-     "lo": 1.2625159583369892,
-     "hi": 1.9942272004763286
+     "value": 1.5663876798152925,
+     "lo": 1.2377722720046838,
+     "hi": 1.9626234968642393
+    }
+   },
+   "info": {
+    "provider": "anthropic"
+   }
+  },
+  {
+   "name": "claude-haiku-5-5",
+   "kind": "model",
+   "scores": {
+    "standing": {
+     "value": 0.5,
+     "lo": 0.36,
+     "hi": 0.62
+    },
+    "lifted": {
+     "value": 0.8,
+     "lo": 0.7,
+     "hi": 0.9
+    },
+    "cost": {
+     "value": 0.0096386934,
+     "lo": 0.007960383847499999,
+     "hi": 0.011522417615000002
+    },
+    "calls": {
+     "value": 24.5,
+     "lo": 21.279500000000002,
+     "hi": 28.141
+    },
+    "tokens_in": {
+     "value": 392181.88,
+     "lo": 297233.37200000003,
+     "hi": 499165.19299999997
+    },
+    "tokens_out": {
+     "value": 6409.42,
+     "lo": 5558.9835,
+     "hi": 7325.202
+    },
+    "minutes": {
+     "value": 1.0884735446770986,
+     "lo": 0.9393329367101191,
+     "hi": 1.2505630649030206
     }
    },
    "info": {
@@ -220,145 +327,13 @@
    }
   },
   {
-   "name": "claude-fable-5-1",
-   "kind": "model",
-   "scores": {
-    "standing": {
-     "value": 0.48,
-     "lo": 0.36,
-     "hi": 0.62
-    },
-    "lifted": {
-     "value": 1.0,
-     "lo": 1.0,
-     "hi": 1.0
-    },
-    "cost": {
-     "value": 2.02380272,
-     "lo": 1.5927598409999997,
-     "hi": 2.4938118283749997
-    },
-    "calls": {
-     "value": 43.18,
-     "lo": 35.917,
-     "hi": 50.8605
-    },
-    "tokens_in": {
-     "value": 720812.82,
-     "lo": 506628.7655,
-     "hi": 959457.1274999998
-    },
-    "tokens_out": {
-     "value": 12602.38,
-     "lo": 9781.949500000002,
-     "hi": 15779.092999999999
-    },
-    "minutes": {
-     "value": 3.577511527379353,
-     "lo": 2.7678172470986846,
-     "hi": 4.505932100341717
-    }
-   },
-   "info": {
-    "provider": "anthropic"
-   }
-  },
-  {
-   "name": "claude-haiku-5-5",
-   "kind": "model",
-   "scores": {
-    "standing": {
-     "value": 0.34,
-     "lo": 0.22,
-     "hi": 0.48
-    },
-    "lifted": {
-     "value": 0.86,
-     "lo": 0.76,
-     "hi": 0.94
-    },
-    "cost": {
-     "value": 0.0200215248,
-     "lo": 0.016406661985,
-     "hi": 0.023900544914999995
-    },
-    "calls": {
-     "value": 37.58,
-     "lo": 31.819000000000003,
-     "hi": 43.82
-    },
-    "tokens_in": {
-     "value": 523772.98,
-     "lo": 405062.88100000005,
-     "hi": 659627.456
-    },
-    "tokens_out": {
-     "value": 10333.46,
-     "lo": 8719.401000000002,
-     "hi": 12083.905999999999
-    },
-    "minutes": {
-     "value": 1.315359795093536,
-     "lo": 1.0895635158677899,
-     "hi": 1.5529590081910292
-    }
-   },
-   "info": {
-    "provider": "anthropic"
-   }
-  },
-  {
-   "name": "deepseek-v4.1-flash",
-   "kind": "model",
-   "scores": {
-    "standing": {
-     "value": 0.3,
-     "lo": 0.18,
-     "hi": 0.42049999999999954
-    },
-    "lifted": {
-     "value": 0.9,
-     "lo": 0.8,
-     "hi": 0.98
-    },
-    "cost": {
-     "value": 0.082053115544,
-     "lo": 0.06781855336539999,
-     "hi": 0.0976707645015
-    },
-    "calls": {
-     "value": 61.88,
-     "lo": 55.4995,
-     "hi": 68.12
-    },
-    "tokens_in": {
-     "value": 723513.72,
-     "lo": 606358.0945,
-     "hi": 848615.4935
-    },
-    "tokens_out": {
-     "value": 76012.32,
-     "lo": 63320.8835,
-     "hi": 89936.2365
-    },
-    "minutes": {
-     "value": 8.22877533340454,
-     "lo": 6.563818119198085,
-     "hi": 10.176058207744358
-    }
-   },
-   "info": {
-    "provider": "deepseek"
-   }
-  },
-  {
    "name": "glm-5.3-flash",
    "kind": "model",
    "scores": {
     "standing": {
-     "value": 0.24,
-     "lo": 0.12,
-     "hi": 0.36
+     "value": 0.26,
+     "lo": 0.14,
+     "hi": 0.38
     },
     "lifted": {
      "value": 0.7,
@@ -366,29 +341,29 @@
      "hi": 0.82
     },
     "cost": {
-     "value": 0.03911766075,
-     "lo": 0.0300025864607,
-     "hi": 0.04930268183555
+     "value": 0.0433957656,
+     "lo": 0.03506871469,
+     "hi": 0.05186498528999999
     },
     "calls": {
-     "value": 50.2,
-     "lo": 42.4,
-     "hi": 57.6855
+     "value": 58.04,
+     "lo": 50.039,
+     "hi": 65.961
     },
     "tokens_in": {
-     "value": 475918.6,
-     "lo": 376361.2515,
-     "hi": 578306.88
+     "value": 1586541.1,
+     "lo": 1267568.9400000002,
+     "hi": 1921160.5415
     },
     "tokens_out": {
-     "value": 7002.3,
-     "lo": 5860.795000000001,
-     "hi": 8240.512
+     "value": 6567.12,
+     "lo": 5671.674,
+     "hi": 7486.804999999999
     },
     "minutes": {
-     "value": 2.0868290885289507,
-     "lo": 1.6441698789576689,
-     "hi": 2.533948498580853
+     "value": 2.540557795763016,
+     "lo": 2.0976317510306832,
+     "hi": 2.994434414803982
     }
    },
    "info": {
@@ -396,43 +371,106 @@
    }
   },
   {
+   "name": "deepseek-v4.1-flash",
+   "kind": "model",
+   "scores": {
+    "standing": {
+     "value": 0.2,
+     "lo": 0.1,
+     "hi": 0.32
+    },
+    "lifted": {
+     "value": 0.86,
+     "lo": 0.76,
+     "hi": 0.96
+    },
+    "cost": {
+     "value": 0.13506314928,
+     "lo": 0.12136271182800001,
+     "hi": 0.15011705279399998
+    },
+    "calls": {
+     "value": 75.74,
+     "lo": 70.6595,
+     "hi": 80.983
+    },
+    "tokens_in": {
+     "value": 1526096.92,
+     "lo": 1365768.2835000001,
+     "hi": 1702994.9855
+    },
+    "tokens_out": {
+     "value": 94662.02,
+     "lo": 84228.738,
+     "hi": 105604.106
+    },
+    "minutes": {
+     "value": 5.860137130180995,
+     "lo": 5.2572286156376205,
+     "hi": 6.510838713796934
+    }
+   },
+   "info": {
+    "provider": "deepseek"
+   }
+  },
+  {
+   "name": "dm0.5",
+   "kind": "model",
+   "scores": {
+    "standing": {
+     "value": 0.18,
+     "lo": 0.08,
+     "hi": 0.3
+    },
+    "lifted": {
+     "value": 0.98,
+     "lo": 0.94,
+     "hi": 1.0
+    }
+   },
+   "info": {
+    "provider": "dexmal"
+   }
+  },
+  {
    "name": "gpt-6-luna",
    "kind": "model",
    "scores": {
     "standing": {
-     "value": 0.16,
-     "lo": 0.06,
-     "hi": 0.26
+     "value": 0.08,
+     "lo": 0.02,
+     "hi": 0.16
     },
     "lifted": {
-     "value": 0.34,
-     "lo": 0.22,
-     "hi": 0.48
+     "value": 0.28,
+     "lo": 0.16,
+     "hi": 0.42
     },
     "cost": {
-     "value": 0.010555728000000002,
-     "lo": 0.008166024595,
-     "hi": 0.013428447077499999
+     "value": 0.0023351127999999997,
+     "lo": 0.00200875128,
+     "hi": 0.0026624345999999998
     },
     "calls": {
-     "value": 23.5,
-     "lo": 19.979000000000003,
-     "hi": 27.6405
+     "value": 14.52,
+     "lo": 12.88,
+     "hi": 16.1005
     },
     "tokens_in": {
-     "value": 127303.86,
-     "lo": 100403.0705,
-     "hi": 158643.13
+     "value": 83458.98,
+     "lo": 68951.06150000001,
+     "hi": 99670.374
     },
     "tokens_out": {
-     "value": 2051.92,
-     "lo": 1754.8215,
-     "hi": 2394.8265
+     "value": 1247.22,
+     "lo": 1111.0964999999999,
+     "hi": 1383.7855
     },
     "minutes": {
-     "value": 1.4961288495858511,
-     "lo": 1.26279573452274,
-     "hi": 1.7884148646414277
+     "value": 0.42618515992164613,
+     "lo": 0.3760403928200403,
+     "hi": 0.4768719225605329
     }
    },
    "info": {
@@ -444,39 +482,39 @@
    "kind": "model",
    "scores": {
     "standing": {
-     "value": 0.0,
+     "value": 0.02,
      "lo": 0.0,
-     "hi": 0.0
+     "hi": 0.06
     },
     "lifted": {
-     "value": 0.12,
-     "lo": 0.04,
-     "hi": 0.22
+     "value": 0.14,
+     "lo": 0.059500000000000455,
+     "hi": 0.24
     },
     "cost": {
-     "value": 0.0545902812,
-     "lo": 0.04519968475000001,
-     "hi": 0.06511021214500001
+     "value": 0.0370753618,
+     "lo": 0.02810338686500001,
+     "hi": 0.046573445920000005
     },
     "calls": {
-     "value": 51.6,
-     "lo": 43.037,
-     "hi": 60.864
+     "value": 43.52,
+     "lo": 35.0585,
+     "hi": 52.30749999999999
     },
     "tokens_in": {
-     "value": 636514.48,
-     "lo": 495357.711,
-     "hi": 792007.925
+     "value": 959679.64,
+     "lo": 685570.2735,
+     "hi": 1271894.6979999999
     },
     "tokens_out": {
-     "value": 17840.58,
-     "lo": 15322.6105,
-     "hi": 20590.396
+     "value": 15846.26,
+     "lo": 12956.5755,
+     "hi": 19178.325999999997
     },
     "minutes": {
-     "value": 1.457367291053136,
-     "lo": 1.2174425367097057,
-     "hi": 1.7093066832304
+     "value": 1.6707804667949677,
+     "lo": 1.3041324654201667,
+     "hi": 2.0655071930825706
     }
    },
    "info": {
@@ -505,7 +543,7 @@
  ],
  "notes": [
   "50 layouts, one trial each; 95% bootstrap interval over layouts. Cost in US dollars, calls, tokens and minutes waiting on the model are means per trial. Prompt version `8dd3b142780d`.",
-  "The pi0.5, pi0, LaWAM, VLA-JEPA and SmolVLA rows are VLAs, each a LoRA fine-tune of the base model on the cell's [oracle demonstrations](https://huggingface.co/datasets/drwahl/so101_block_stack_sim): [pi0.5](https://huggingface.co/drwahl/pi05_so101_block_stack_sim), [pi0](https://huggingface.co/drwahl/pi0_so101_block_stack_sim), [LaWAM](https://huggingface.co/drwahl/lawam_so101_block_stack_sim), [VLA-JEPA](https://huggingface.co/drwahl/vla_jepa_so101_block_stack_sim), [SmolVLA](https://huggingface.co/drwahl/smolvla_so101_block_stack_sim). Each commands the joint targets directly and executes 10 actions of each chunk before predicting the next (VLA-JEPA 7, SmolVLA all 50), read back off a smooth cubic through 13 of its steps. pi0.5, pi0 and SmolVLA stitch their chunks with Real-Time Chunking."
+  "The pi0.5, pi0, G0.5, LaWAM, VLA-JEPA, DM0.5 and SmolVLA rows are VLAs, each a LoRA fine-tune of the base model on the cell's [oracle demonstrations](https://huggingface.co/datasets/drwahl/so101_block_stack_sim): [pi0.5](https://huggingface.co/drwahl/pi05_so101_block_stack_sim), [pi0](https://huggingface.co/drwahl/pi0_so101_block_stack_sim), [G0.5](https://huggingface.co/drwahl/g05_so101_block_stack_sim), [LaWAM](https://huggingface.co/drwahl/lawam_so101_block_stack_sim), [VLA-JEPA](https://huggingface.co/drwahl/vla_jepa_so101_block_stack_sim), [DM0.5](https://huggingface.co/drwahl/dm05_so101_block_stack_sim), [SmolVLA](https://huggingface.co/drwahl/smolvla_so101_block_stack_sim). Each commands the joint targets directly and executes 10 actions of each chunk before predicting the next (DM0.5 25, VLA-JEPA 7, G0.5 all 32, SmolVLA all 50), read back off a smooth cubic through 13 of its steps. pi0.5, pi0 and SmolVLA stitch their chunks with Real-Time Chunking."
  ],
- "updated": "2026-11-12"
+ "updated": "2026-11-28"
 }

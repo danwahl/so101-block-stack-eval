@@ -34,6 +34,7 @@ ROUTES = {(OPENROUTER, "chat"), (ANTHROPIC, "messages")}
 # https://platform.claude.com/docs/en/about-claude/pricing. Claude Haiku 5.5 costs more for
 # a call whose prompt is over 100,000 tokens.
 PRICES = {
+    "claude-fable-5-2": (8.0, 10.0, 0.2, 40.0),
     "claude-fable-5-1": (10.0, 12.5, 0.25, 50.0),
     "claude-opus-5-5": (4.0, 5.0, 0.2, 20.0),
     "claude-sonnet-5-5": (2.0, 2.5, 0.1, 10.0),
@@ -90,6 +91,8 @@ VLAS = {
     "drwahl/lawam_so101_block_stack_sim": "rlinf/lawam",
     "drwahl/vla_jepa_so101_block_stack_sim": "ustc/vla-jepa",
     "drwahl/smolvla_so101_block_stack_sim": "huggingface/smolvla",
+    "drwahl/dm05_so101_block_stack_sim": "dexmal/dm0.5",
+    "drwahl/g05_so101_block_stack_sim": "galaxea/g0.5",
 }
 
 
@@ -114,7 +117,11 @@ def latest_runs(root: Path):
         if spec["policy"] == "lerobot":
             if spec["policy_checkpoint"] is None:
                 continue
-        elif (config["base_url"], config["wire"]) not in ROUTES or config["effort"] != "low":
+        elif (
+            (config["base_url"], config["wire"]) not in ROUTES
+            or config["effort"] != "low"
+            or config["image_horizon"] is not None
+        ):
             continue
         if sorted(s["scene_id"] for s in log["samples"]) != LAYOUTS:
             continue
@@ -261,19 +268,21 @@ def main():
             "Cost in US dollars, calls, tokens and minutes waiting on the model are means "
             "per trial. "
             f"Prompt version `{prompts[0]}`.",
-            "The pi0.5, pi0, LaWAM, VLA-JEPA and SmolVLA rows are VLAs, each a LoRA "
-            "fine-tune of the base model on the cell's "
+            "The pi0.5, pi0, G0.5, LaWAM, VLA-JEPA, DM0.5 and SmolVLA rows are VLAs, each a "
+            "LoRA fine-tune of the base model on the cell's "
             "[oracle demonstrations]"
             "(https://huggingface.co/datasets/drwahl/so101_block_stack_sim): "
             "[pi0.5](https://huggingface.co/drwahl/pi05_so101_block_stack_sim), "
             "[pi0](https://huggingface.co/drwahl/pi0_so101_block_stack_sim), "
+            "[G0.5](https://huggingface.co/drwahl/g05_so101_block_stack_sim), "
             "[LaWAM](https://huggingface.co/drwahl/lawam_so101_block_stack_sim), "
             "[VLA-JEPA](https://huggingface.co/drwahl/vla_jepa_so101_block_stack_sim), "
+            "[DM0.5](https://huggingface.co/drwahl/dm05_so101_block_stack_sim), "
             "[SmolVLA](https://huggingface.co/drwahl/smolvla_so101_block_stack_sim). "
             "Each commands the joint targets directly and executes 10 actions of each chunk "
-            "before predicting the next (VLA-JEPA 7, SmolVLA all 50), read back off a smooth "
-            "cubic through 13 of its steps. pi0.5, pi0 and SmolVLA stitch their chunks with "
-            "Real-Time Chunking.",
+            "before predicting the next (DM0.5 25, VLA-JEPA 7, G0.5 all 32, SmolVLA all 50), "
+            "read back off a smooth cubic through 13 of its steps. pi0.5, pi0 and SmolVLA "
+            "stitch their chunks with Real-Time Chunking.",
         ],
     )
     board.add(

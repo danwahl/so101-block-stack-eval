@@ -8,38 +8,40 @@ The SO-101 block stack in ManiSkill, as an [Inspect Robots](https://github.com/r
 
 | # | Name | Provider | Stacked | Lifted | Cost | Calls | Tokens in | Tokens out | Minutes |
 |--:|:--|:--|--:|--:|--:|--:|--:|--:|--:|
-| 1 | claude-opus-5-5 | anthropic | **88% (78%–96%)** | 100% | 0.237 | **18** | 136,590 | 2,876 | **1.0** |
-| 2 | pi0.5 | pi | 82% (72%–92%) | 100% |  |  |  |  |  |
-| 3 | pi0 | pi | 76% (64%–86%) | 94% |  |  |  |  |  |
-| 4 | lawam | rlinf | 62% (50%–74%) | 90% |  |  |  |  |  |
-| 5 | claude-sonnet-5-5 | anthropic | 52% (40%–66%) | 92% | 0.234 | 29 | 336,394 | 5,743 | 1.6 |
-| 6 | vla-jepa | ustc | 50% (36%–64%) | 86% |  |  |  |  |  |
-| 7 | claude-fable-5-1 | anthropic | 48% (36%–62%) | 100% | 2.024 | 43 | 720,813 | 12,602 | 3.6 |
-| 8 | claude-haiku-5-5 | anthropic | 34% (22%–48%) | 86% | 0.020 | 38 | 523,773 | 10,333 | 1.3 |
-| 9 | deepseek-v4.1-flash | deepseek | 30% (18%–42%) | 90% | 0.082 | 62 | 723,514 | 76,012 | 8.2 |
-| 10 | glm-5.3-flash | z-ai | 24% (12%–36%) | 70% | 0.039 | 50 | 475,919 | 7,002 | 2.1 |
-| 11 | gpt-6-luna | openai | 16% (6%–26%) | 34% | **0.011** | 24 | **127,304** | **2,052** | 1.5 |
-| 12 | nemotron-3.5-super-vl | nvidia | 0% (0%–0%) | 12% | 0.055 | 52 | 636,514 | 17,841 | 1.5 |
-| 12 | smolvla | huggingface | 0% (0%–0%) | 16% |  |  |  |  |  |
+| 1 | claude-fable-5-2 | anthropic | **98% (94%–100%)** | 100% | 0.281 | 16 | 139,512 | 3,247 | 0.9 |
+| 2 | claude-opus-5-5 | anthropic | 90% (80%–98%) | 100% | 0.187 | 19 | 273,740 | 2,989 | 0.7 |
+| 3 | pi0.5 | pi | 82% (72%–92%) | 100% |  |  |  |  |  |
+| 4 | pi0 | pi | 76% (64%–86%) | 94% |  |  |  |  |  |
+| 5 | g0.5 | galaxea | 64% (50%–76%) | 94% |  |  |  |  |  |
+| 6 | lawam | rlinf | 62% (50%–74%) | 90% |  |  |  |  |  |
+| 7 | claude-sonnet-5-5 | anthropic | 56% (44%–68%) | 92% | 0.207 | 32 | 738,148 | 6,377 | 1.6 |
+| 8 | claude-haiku-5-5 | anthropic | 50% (36%–62%) | 80% | 0.010 | 24 | 392,182 | 6,409 | 1.1 |
+| 8 | vla-jepa | ustc | 50% (36%–64%) | 86% |  |  |  |  |  |
+| 10 | glm-5.3-flash | z-ai | 26% (14%–38%) | 70% | 0.043 | 58 | 1,586,541 | 6,567 | 2.5 |
+| 11 | deepseek-v4.1-flash | deepseek | 20% (10%–32%) | 86% | 0.135 | 76 | 1,526,097 | 94,662 | 5.9 |
+| 12 | dm0.5 | dexmal | 18% (8%–30%) | 98% |  |  |  |  |  |
+| 13 | gpt-6-luna | openai | 8% (2%–16%) | 28% | **0.002** | **15** | **83,459** | **1,247** | **0.4** |
+| 14 | nemotron-3.5-super-vl | nvidia | 2% (0%–6%) | 14% | 0.037 | 44 | 959,680 | 15,846 | 1.7 |
+| 15 | smolvla | huggingface | 0% (0%–0%) | 16% |  |  |  |  |  |
 
 50 layouts, one trial each; 95% bootstrap interval over layouts. Cost in US dollars, calls, tokens and minutes waiting on the model are means per trial. Prompt version `8dd3b142780d`.
 
-The pi0.5, pi0, LaWAM, VLA-JEPA and SmolVLA rows are VLAs, each a LoRA fine-tune of the base model on the cell's [oracle demonstrations](https://huggingface.co/datasets/drwahl/so101_block_stack_sim): [pi0.5](https://huggingface.co/drwahl/pi05_so101_block_stack_sim), [pi0](https://huggingface.co/drwahl/pi0_so101_block_stack_sim), [LaWAM](https://huggingface.co/drwahl/lawam_so101_block_stack_sim), [VLA-JEPA](https://huggingface.co/drwahl/vla_jepa_so101_block_stack_sim), [SmolVLA](https://huggingface.co/drwahl/smolvla_so101_block_stack_sim). Each commands the joint targets directly and executes 10 actions of each chunk before predicting the next (VLA-JEPA 7, SmolVLA all 50), read back off a smooth cubic through 13 of its steps. pi0.5, pi0 and SmolVLA stitch their chunks with Real-Time Chunking.
+The pi0.5, pi0, G0.5, LaWAM, VLA-JEPA, DM0.5 and SmolVLA rows are VLAs, each a LoRA fine-tune of the base model on the cell's [oracle demonstrations](https://huggingface.co/datasets/drwahl/so101_block_stack_sim): [pi0.5](https://huggingface.co/drwahl/pi05_so101_block_stack_sim), [pi0](https://huggingface.co/drwahl/pi0_so101_block_stack_sim), [G0.5](https://huggingface.co/drwahl/g05_so101_block_stack_sim), [LaWAM](https://huggingface.co/drwahl/lawam_so101_block_stack_sim), [VLA-JEPA](https://huggingface.co/drwahl/vla_jepa_so101_block_stack_sim), [DM0.5](https://huggingface.co/drwahl/dm05_so101_block_stack_sim), [SmolVLA](https://huggingface.co/drwahl/smolvla_so101_block_stack_sim). Each commands the joint targets directly and executes 10 actions of each chunk before predicting the next (DM0.5 25, VLA-JEPA 7, G0.5 all 32, SmolVLA all 50), read back off a smooth cubic through 13 of its steps. pi0.5, pi0 and SmolVLA stitch their chunks with Real-Time Chunking.
 
 <!-- leaderboard:end -->
 
 Each model on layout 42, "stack the red block on the green block", from the top camera, in leaderboard order. An agent's trial ends when it stops; a VLA's is shown up to the step it stacks the block, or all 600 if it never does.
 
-| <img src="images/claude-opus-5-5-layout-042.webp" alt="claude-opus-5-5 on layout 42" width="140"> | <img src="images/pi0.5-layout-042.webp" alt="pi0.5 on layout 42" width="140"> | <img src="images/pi0-layout-042.webp" alt="pi0 on layout 42" width="140"> | <img src="images/lawam-layout-042.webp" alt="lawam on layout 42" width="140"> | <img src="images/claude-sonnet-5-5-layout-042.webp" alt="claude-sonnet-5-5 on layout 42" width="140"> | <img src="images/vla-jepa-layout-042.webp" alt="vla-jepa on layout 42" width="140"> |
+| <img src="images/claude-fable-5-2-layout-042.webp" alt="claude-fable-5-2 on layout 42" width="140"> | <img src="images/claude-opus-5-5-layout-042.webp" alt="claude-opus-5-5 on layout 42" width="140"> | <img src="images/pi0.5-layout-042.webp" alt="pi0.5 on layout 42" width="140"> | <img src="images/pi0-layout-042.webp" alt="pi0 on layout 42" width="140"> | <img src="images/g0.5-layout-042.webp" alt="g0.5 on layout 42" width="140"> | <img src="images/lawam-layout-042.webp" alt="lawam on layout 42" width="140"> |
 |:-:|:-:|:-:|:-:|:-:|:-:|
-| claude-opus-5-5 | pi0.5 | pi0 | lawam | claude-sonnet-5-5 | vla-jepa |
-| 83 steps | 110 steps | 102 steps | 106 steps | 81 steps | 142 steps |
-| <img src="images/claude-fable-5-1-layout-042.webp" alt="claude-fable-5-1 on layout 42" width="140"> | <img src="images/claude-haiku-5-5-layout-042.webp" alt="claude-haiku-5-5 on layout 42" width="140"> | <img src="images/deepseek-v4.1-flash-layout-042.webp" alt="deepseek-v4.1-flash on layout 42" width="140"> | <img src="images/glm-5.3-flash-layout-042.webp" alt="glm-5.3-flash on layout 42" width="140"> | <img src="images/gpt-6-luna-layout-042.webp" alt="gpt-6-luna on layout 42" width="140"> | <img src="images/nemotron-3.5-super-vl-layout-042.webp" alt="nemotron-3.5-super-vl on layout 42" width="140"> |
-| claude-fable-5-1 | claude-haiku-5-5 | deepseek-v4.1-flash | glm-5.3-flash | gpt-6-luna | nemotron-3.5-super-vl |
-| 95 steps | 459 steps | 185 steps | 82 steps | 83 steps | 74 steps |
-| <img src="images/smolvla-layout-042.webp" alt="smolvla on layout 42" width="140"> |  |  |  |  |  |
-| smolvla |  |  |  |  |  |
-| 600 steps |  |  |  |  |  |
+| claude-fable-5-2 | claude-opus-5-5 | pi0.5 | pi0 | g0.5 | lawam |
+| 81 steps | 87 steps | 110 steps | 102 steps | 214 steps | 106 steps |
+| <img src="images/claude-sonnet-5-5-layout-042.webp" alt="claude-sonnet-5-5 on layout 42" width="140"> | <img src="images/claude-haiku-5-5-layout-042.webp" alt="claude-haiku-5-5 on layout 42" width="140"> | <img src="images/vla-jepa-layout-042.webp" alt="vla-jepa on layout 42" width="140"> | <img src="images/glm-5.3-flash-layout-042.webp" alt="glm-5.3-flash on layout 42" width="140"> | <img src="images/deepseek-v4.1-flash-layout-042.webp" alt="deepseek-v4.1-flash on layout 42" width="140"> | <img src="images/dm0.5-layout-042.webp" alt="dm0.5 on layout 42" width="140"> |
+| claude-sonnet-5-5 | claude-haiku-5-5 | vla-jepa | glm-5.3-flash | deepseek-v4.1-flash | dm0.5 |
+| 328 steps | 113 steps | 142 steps | 600 steps | 593 steps | 124 steps |
+| <img src="images/gpt-6-luna-layout-042.webp" alt="gpt-6-luna on layout 42" width="140"> | <img src="images/nemotron-3.5-super-vl-layout-042.webp" alt="nemotron-3.5-super-vl on layout 42" width="140"> | <img src="images/smolvla-layout-042.webp" alt="smolvla on layout 42" width="140"> |  |  |  |
+| gpt-6-luna | nemotron-3.5-super-vl | smolvla |  |  |  |
+| 79 steps | 600 steps | 600 steps |  |  |  |
 
 The trials behind the table, with each run's actions, transcripts and model calls, are in the [Hugging Face dataset](https://huggingface.co/datasets/drwahl/so101-block-stack-eval).
 
@@ -66,7 +68,7 @@ export OPENROUTER_API_KEY=...  # or ANTHROPIC_API_KEY for anthropic/claude-* mod
 uv run python scripts/run.py z-ai/glm-5.3-flash --until-done
 ```
 
-`scripts/run.py` passes the agent two things the `inspect-robots run` CLI cannot: `SimEmbodiment.pre_check`, which gives the reason a motion would be refused, and `LOCATE_POINTS`, a custom tool that maps top-camera pixels to base-frame points on a horizontal plane. Every model runs at low reasoning effort, through OpenRouter, except Anthropic's, which go to Anthropic's Messages API under the names Anthropic gives them (`anthropic/claude-haiku-5-5`).
+`scripts/run.py` passes the agent two things the `inspect-robots run` CLI cannot: `SimEmbodiment.pre_check`, which gives the reason a motion would be refused, and `LOCATE_POINTS`, a custom tool that maps top-camera pixels to base-frame points on a horizontal plane. Every model runs at low reasoning effort, through OpenRouter, except Anthropic's, which go to Anthropic's Messages API under the names Anthropic gives them (`anthropic/claude-haiku-5-5`). Each request carries the whole conversation, camera frames included, and only ever adds to it, so a model that reasons across turns keeps its reasoning. OpenRouter routes each call to one of a model's providers, and a provider that ignores the reasoning effort runs the model at its own, so `--provider` pins a run to one: deepseek-v4.1-flash runs on Together (`--provider together`) and glm-5.3-flash on CoreWeave (`--provider coreweave`).
 
 Only the cameras render on the GPU. To run without one, hide it and render with Mesa's software Vulkan:
 
