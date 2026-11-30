@@ -16,7 +16,7 @@ constraints = [
     { name = "peft", specifier = "==0.20.0" },
     { name = "transformers", specifier = "==5.22.2" },
 ]
-overrides = [{ name = "lerobot", extras = ["feetech", "serial-motors", "pyserial-dep", "rustypot-dep", "smolvla", "vla-jepa", "lawam", "dm05", "g05", "dataset", "av-dep", "transformers-dep", "accelerate-dep", "diffusers-dep"], git = "https://github.com/huggingface/lerobot?rev=e6ffde60312365c5452c46189a26872483943154" }]
+overrides = [{ name = "lerobot", extras = ["feetech", "serial-motors", "pyserial-dep", "rustypot-dep", "smolvla", "vla-jepa", "lawam", "dm05", "g05", "nat-vla", "xvla", "wall-oss-05", "dataset", "av-dep", "transformers-dep", "accelerate-dep", "diffusers-dep"], git = "https://github.com/huggingface/lerobot?rev=712d75a8ae62b1ddb9219992ad10c118241eb13a" }]
 
 [[package]]
 name = "absl-py"
@@ -738,8 +738,8 @@ dependencies = [
 
 [[package]]
 name = "inspect-robots-so101"
-version = "0.4.1.dev7+g3827c39ea"
-source = { git = "https://github.com/danwahl/inspect-robots-so101#3827c39eaea90657f7af40360be9fe7bcb250c58" }
+version = "0.4.1.dev8+gc55951d64"
+source = { git = "https://github.com/danwahl/inspect-robots-so101#c55951d640d05c8e4418980f655a1181cc42dd67" }
 dependencies = [
     { name = "inspect-robots" },
     { name = "numpy" },
@@ -747,7 +747,7 @@ dependencies = [
 
 [package.optional-dependencies]
 lerobot = [
-    { name = "lerobot", extra = ["accelerate-dep", "av-dep", "dataset", "diffusers-dep", "dm05", "feetech", "g05", "lawam", "pyserial-dep", "rustypot-dep", "serial-motors", "smolvla", "transformers-dep", "vla-jepa"] },
+    { name = "lerobot", extra = ["accelerate-dep", "av-dep", "dataset", "diffusers-dep", "dm05", "feetech", "g05", "lawam", "nat-vla", "pyserial-dep", "rustypot-dep", "serial-motors", "smolvla", "transformers-dep", "vla-jepa", "wall-oss-05", "xvla"] },
     { name = "peft" },
 ]
 
@@ -858,7 +858,7 @@ wheels = [
 [[package]]
 name = "lerobot"
 version = "0.7.1"
-source = { git = "https://github.com/huggingface/lerobot?rev=e6ffde60312365c5452c46189a26872483943154#e6ffde60312365c5452c46189a26872483943154" }
+source = { git = "https://github.com/huggingface/lerobot?rev=712d75a8ae62b1ddb9219992ad10c118241eb13a#712d75a8ae62b1ddb9219992ad10c118241eb13a" }
 dependencies = [
     { name = "cmake" },
     { name = "draccus" },
@@ -965,6 +965,21 @@ lawam = [
     { name = "torchcodec", version = "0.17.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(platform_machine == 'AMD64' and sys_platform == 'linux') or (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'arm64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')" },
     { name = "transformers" },
 ]
+nat-vla = [
+    { name = "accelerate" },
+    { name = "av" },
+    { name = "datasets" },
+    { name = "diffusers" },
+    { name = "jsonlines" },
+    { name = "num2words" },
+    { name = "pandas" },
+    { name = "pyarrow" },
+    { name = "pyserial" },
+    { name = "rustypot" },
+    { name = "torchcodec", version = "0.17.0", source = { registry = "https://pypi.org/simple" }, marker = "(platform_machine == 'arm64' and sys_platform == 'darwin') or sys_platform == 'win32'" },
+    { name = "torchcodec", version = "0.17.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(platform_machine == 'AMD64' and sys_platform == 'linux') or (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'arm64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')" },
+    { name = "transformers" },
+]
 pyserial-dep = [
     { name = "pyserial" },
 ]
@@ -1005,6 +1020,36 @@ transformers-dep = [
     { name = "transformers" },
 ]
 vla-jepa = [
+    { name = "accelerate" },
+    { name = "av" },
+    { name = "datasets" },
+    { name = "diffusers" },
+    { name = "jsonlines" },
+    { name = "num2words" },
+    { name = "pandas" },
+    { name = "pyarrow" },
+    { name = "pyserial" },
+    { name = "rustypot" },
+    { name = "torchcodec", version = "0.17.0", source = { registry = "https://pypi.org/simple" }, marker = "(platform_machine == 'arm64' and sys_platform == 'darwin') or sys_platform == 'win32'" },
+    { name = "torchcodec", version = "0.17.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(platform_machine == 'AMD64' and sys_platform == 'linux') or (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'arm64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')" },
+    { name = "transformers" },
+]
+wall-oss-05 = [
+    { name = "accelerate" },
+    { name = "av" },
+    { name = "datasets" },
+    { name = "diffusers" },
+    { name = "jsonlines" },
+    { name = "num2words" },
+    { name = "pandas" },
+    { name = "pyarrow" },
+    { name = "pyserial" },
+    { name = "rustypot" },
+    { name = "torchcodec", version = "0.17.0", source = { registry = "https://pypi.org/simple" }, marker = "(platform_machine == 'arm64' and sys_platform == 'darwin') or sys_platform == 'win32'" },
+    { name = "torchcodec", version = "0.17.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(platform_machine == 'AMD64' and sys_platform == 'linux') or (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'arm64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')" },
+    { name = "transformers" },
+]
+xvla = [
     { name = "accelerate" },
     { name = "av" },
     { name = "datasets" },
@@ -1946,7 +1991,7 @@ dependencies = [
 vla = [
     { name = "flash-linear-attention" },
     { name = "inspect-robots-so101", extra = ["lerobot"] },
-    { name = "lerobot", extra = ["accelerate-dep", "av-dep", "dataset", "diffusers-dep", "dm05", "feetech", "g05", "lawam", "pyserial-dep", "rustypot-dep", "serial-motors", "smolvla", "transformers-dep", "vla-jepa"] },
+    { name = "lerobot", extra = ["accelerate-dep", "av-dep", "dataset", "diffusers-dep", "dm05", "feetech", "g05", "lawam", "nat-vla", "pyserial-dep", "rustypot-dep", "serial-motors", "smolvla", "transformers-dep", "vla-jepa", "wall-oss-05", "xvla"] },
 ]
 
 [package.dev-dependencies]
@@ -1966,7 +2011,7 @@ requires-dist = [
     { name = "inspect-robots", specifier = ">=0.58" },
     { name = "inspect-robots-agent", git = "https://github.com/danwahl/inspect-robots?subdirectory=plugins%2Finspect-robots-agent&branch=agent-custom-tools" },
     { name = "inspect-robots-so101", extras = ["lerobot"], marker = "extra == 'vla'", git = "https://github.com/danwahl/inspect-robots-so101" },
-    { name = "lerobot", extras = ["smolvla", "vla-jepa", "lawam", "dm05", "g05", "dataset"], marker = "extra == 'vla'", git = "https://github.com/huggingface/lerobot?rev=e6ffde60312365c5452c46189a26872483943154" },
+    { name = "lerobot", extras = ["smolvla", "vla-jepa", "lawam", "dm05", "g05", "nat-vla", "xvla", "wall-oss-05", "dataset"], marker = "extra == 'vla'", git = "https://github.com/huggingface/lerobot?rev=712d75a8ae62b1ddb9219992ad10c118241eb13a" },
     { name = "mani-skill", specifier = "==3.0.1" },
     { name = "numpy", specifier = ">=2.0,<2.3" },
     { name = "sapien", specifier = "==3.0.3" },

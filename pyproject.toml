@@ -22,7 +22,7 @@ dependencies = [
 vla = [
     "inspect-robots-so101[lerobot]",
     # G0.5's saved preprocessor builds its prompt recipe with `datasets`, which `dataset` adds.
-    "lerobot[smolvla,vla_jepa,lawam,dm05,g05,dataset]",
+    "lerobot[smolvla,vla_jepa,lawam,dm05,g05,nat_vla,xvla,wall_oss_05,dataset]",
     # G0.5's Gated DeltaNet layers fall back to a slow PyTorch kernel without it.
     "flash-linear-attention",
 ]
@@ -36,7 +36,7 @@ constraint-dependencies = ["transformers==5.22.2", "peft==0.20.0", "accelerate==
 # every requirement on lerobot, lerobot's references to its own extras included, so it names
 # each extra the requirements above reach.
 override-dependencies = [
-    "lerobot[feetech,serial-motors,pyserial-dep,rustypot-dep,smolvla,vla_jepa,lawam,dm05,g05,dataset,av-dep,transformers-dep,accelerate-dep,diffusers-dep]>=0.5",
+    "lerobot[feetech,serial-motors,pyserial-dep,rustypot-dep,smolvla,vla_jepa,lawam,dm05,g05,nat_vla,xvla,wall_oss_05,dataset,av-dep,transformers-dep,accelerate-dep,diffusers-dep]>=0.5",
 ]
 
 [tool.uv.sources]
@@ -48,8 +48,10 @@ inspect-robots-agent = { git = "https://github.com/danwahl/inspect-robots", subd
 # Loads LoRA checkpoints and their camera renaming, which are on the fork's main but
 # unreleased; uv.lock records the commit.
 inspect-robots-so101 = { git = "https://github.com/danwahl/inspect-robots-so101" }
-# The VLAs pin the lerobot commit DM0.5 and G0.5 were trained on.
-lerobot = { git = "https://github.com/huggingface/lerobot", rev = "e6ffde60312365c5452c46189a26872483943154" }
+# The VLAs pin the lerobot commit NAT VLA, X-VLA and Wall-OSS-0.5 were trained on. The
+# others were scored under e6ffde6, and their policy code has since changed only in how it
+# passes a hub revision; pi0.5 rescored under this commit lands within a layout of its row.
+lerobot = { git = "https://github.com/huggingface/lerobot", rev = "712d75a8ae62b1ddb9219992ad10c118241eb13a" }
 evalib = { git = "https://github.com/danwahl/evalib", tag = "v0.2.2" }
 
 # Installed so Inspect Robots finds these by name without importing them first.

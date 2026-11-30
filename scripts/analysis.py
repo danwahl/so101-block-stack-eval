@@ -93,6 +93,9 @@ VLAS = {
     "drwahl/smolvla_so101_block_stack_sim": "huggingface/smolvla",
     "drwahl/dm05_so101_block_stack_sim": "dexmal/dm0.5",
     "drwahl/g05_so101_block_stack_sim": "galaxea/g0.5",
+    "drwahl/wall_oss_05_so101_block_stack_sim": "x2robot/wall-oss-0.5",
+    "drwahl/xvla_so101_block_stack_sim": "2toinf/x-vla",
+    "drwahl/nat_vla_so101_block_stack_sim": "ahad-j/nat-vla",
 }
 
 
@@ -268,19 +271,23 @@ def main():
             "Cost in US dollars, calls, tokens and minutes waiting on the model are means "
             "per trial. "
             f"Prompt version `{prompts[0]}`.",
-            "The pi0.5, pi0, G0.5, LaWAM, VLA-JEPA, DM0.5 and SmolVLA rows are VLAs, each a "
-            "LoRA fine-tune of the base model on the cell's "
-            "[oracle demonstrations]"
-            "(https://huggingface.co/datasets/drwahl/so101_block_stack_sim): "
+            "The "
             "[pi0.5](https://huggingface.co/drwahl/pi05_so101_block_stack_sim), "
             "[pi0](https://huggingface.co/drwahl/pi0_so101_block_stack_sim), "
             "[G0.5](https://huggingface.co/drwahl/g05_so101_block_stack_sim), "
             "[LaWAM](https://huggingface.co/drwahl/lawam_so101_block_stack_sim), "
             "[VLA-JEPA](https://huggingface.co/drwahl/vla_jepa_so101_block_stack_sim), "
+            "[Wall-OSS-0.5](https://huggingface.co/drwahl/wall_oss_05_so101_block_stack_sim), "
             "[DM0.5](https://huggingface.co/drwahl/dm05_so101_block_stack_sim), "
-            "[SmolVLA](https://huggingface.co/drwahl/smolvla_so101_block_stack_sim). "
+            "[X-VLA](https://huggingface.co/drwahl/xvla_so101_block_stack_sim), "
+            "[NAT VLA](https://huggingface.co/drwahl/nat_vla_so101_block_stack_sim) and "
+            "[SmolVLA](https://huggingface.co/drwahl/smolvla_so101_block_stack_sim) "
+            "rows are VLAs, each a LoRA fine-tune of the base model on the cell's "
+            "[oracle demonstrations]"
+            "(https://huggingface.co/datasets/drwahl/so101_block_stack_sim). "
             "Each commands the joint targets directly and executes 10 actions of each chunk "
-            "before predicting the next (DM0.5 25, VLA-JEPA 7, G0.5 all 32, SmolVLA all 50), "
+            "before predicting the next (DM0.5 25, Wall-OSS-0.5 20, X-VLA 15, VLA-JEPA 7, "
+            "G0.5 and NAT VLA all 32, SmolVLA all 50), "
             "read back off a smooth cubic through 13 of its steps. pi0.5, pi0 and SmolVLA "
             "stitch their chunks with Real-Time Chunking.",
         ],

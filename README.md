@@ -17,16 +17,19 @@ The SO-101 block stack in ManiSkill, as an [Inspect Robots](https://github.com/r
 | 7 | claude-sonnet-5-5 | anthropic | 56% (44%–68%) | 92% | 0.207 | 32 | 738,148 | 6,377 | 1.6 |
 | 8 | claude-haiku-5-5 | anthropic | 50% (36%–62%) | 80% | 0.010 | 24 | 392,182 | 6,409 | 1.1 |
 | 8 | vla-jepa | ustc | 50% (36%–64%) | 86% |  |  |  |  |  |
-| 10 | glm-5.3-flash | z-ai | 26% (14%–38%) | 70% | 0.043 | 58 | 1,586,541 | 6,567 | 2.5 |
-| 11 | deepseek-v4.1-flash | deepseek | 20% (10%–32%) | 86% | 0.135 | 76 | 1,526,097 | 94,662 | 5.9 |
-| 12 | dm0.5 | dexmal | 18% (8%–30%) | 98% |  |  |  |  |  |
-| 13 | gpt-6-luna | openai | 8% (2%–16%) | 28% | **0.002** | **15** | **83,459** | **1,247** | **0.4** |
-| 14 | nemotron-3.5-super-vl | nvidia | 2% (0%–6%) | 14% | 0.037 | 44 | 959,680 | 15,846 | 1.7 |
-| 15 | smolvla | huggingface | 0% (0%–0%) | 16% |  |  |  |  |  |
+| 10 | wall-oss-0.5 | x2robot | 38% (24%–52%) | 66% |  |  |  |  |  |
+| 11 | glm-5.3-flash | z-ai | 26% (14%–38%) | 70% | 0.043 | 58 | 1,586,541 | 6,567 | 2.5 |
+| 12 | deepseek-v4.1-flash | deepseek | 20% (10%–32%) | 86% | 0.135 | 76 | 1,526,097 | 94,662 | 5.9 |
+| 13 | dm0.5 | dexmal | 18% (8%–30%) | 98% |  |  |  |  |  |
+| 14 | x-vla | 2toinf | 16% (6%–26%) | 62% |  |  |  |  |  |
+| 15 | gpt-6-luna | openai | 8% (2%–16%) | 28% | **0.002** | **15** | **83,459** | **1,247** | **0.4** |
+| 16 | nemotron-3.5-super-vl | nvidia | 2% (0%–6%) | 14% | 0.037 | 44 | 959,680 | 15,846 | 1.7 |
+| 17 | nat-vla | ahad-j | 0% (0%–0%) | 28% |  |  |  |  |  |
+| 17 | smolvla | huggingface | 0% (0%–0%) | 16% |  |  |  |  |  |
 
 50 layouts, one trial each; 95% bootstrap interval over layouts. Cost in US dollars, calls, tokens and minutes waiting on the model are means per trial. Prompt version `8dd3b142780d`.
 
-The pi0.5, pi0, G0.5, LaWAM, VLA-JEPA, DM0.5 and SmolVLA rows are VLAs, each a LoRA fine-tune of the base model on the cell's [oracle demonstrations](https://huggingface.co/datasets/drwahl/so101_block_stack_sim): [pi0.5](https://huggingface.co/drwahl/pi05_so101_block_stack_sim), [pi0](https://huggingface.co/drwahl/pi0_so101_block_stack_sim), [G0.5](https://huggingface.co/drwahl/g05_so101_block_stack_sim), [LaWAM](https://huggingface.co/drwahl/lawam_so101_block_stack_sim), [VLA-JEPA](https://huggingface.co/drwahl/vla_jepa_so101_block_stack_sim), [DM0.5](https://huggingface.co/drwahl/dm05_so101_block_stack_sim), [SmolVLA](https://huggingface.co/drwahl/smolvla_so101_block_stack_sim). Each commands the joint targets directly and executes 10 actions of each chunk before predicting the next (DM0.5 25, VLA-JEPA 7, G0.5 all 32, SmolVLA all 50), read back off a smooth cubic through 13 of its steps. pi0.5, pi0 and SmolVLA stitch their chunks with Real-Time Chunking.
+The [pi0.5](https://huggingface.co/drwahl/pi05_so101_block_stack_sim), [pi0](https://huggingface.co/drwahl/pi0_so101_block_stack_sim), [G0.5](https://huggingface.co/drwahl/g05_so101_block_stack_sim), [LaWAM](https://huggingface.co/drwahl/lawam_so101_block_stack_sim), [VLA-JEPA](https://huggingface.co/drwahl/vla_jepa_so101_block_stack_sim), [Wall-OSS-0.5](https://huggingface.co/drwahl/wall_oss_05_so101_block_stack_sim), [DM0.5](https://huggingface.co/drwahl/dm05_so101_block_stack_sim), [X-VLA](https://huggingface.co/drwahl/xvla_so101_block_stack_sim), [NAT VLA](https://huggingface.co/drwahl/nat_vla_so101_block_stack_sim) and [SmolVLA](https://huggingface.co/drwahl/smolvla_so101_block_stack_sim) rows are VLAs, each a LoRA fine-tune of the base model on the cell's [oracle demonstrations](https://huggingface.co/datasets/drwahl/so101_block_stack_sim). Each commands the joint targets directly and executes 10 actions of each chunk before predicting the next (DM0.5 25, Wall-OSS-0.5 20, X-VLA 15, VLA-JEPA 7, G0.5 and NAT VLA all 32, SmolVLA all 50), read back off a smooth cubic through 13 of its steps. pi0.5, pi0 and SmolVLA stitch their chunks with Real-Time Chunking.
 
 <!-- leaderboard:end -->
 
@@ -36,12 +39,12 @@ Each model on layout 42, "stack the red block on the green block", from the top 
 |:-:|:-:|:-:|:-:|:-:|:-:|
 | claude-fable-5-2 | claude-opus-5-5 | pi0.5 | pi0 | g0.5 | lawam |
 | 81 steps | 87 steps | 110 steps | 102 steps | 214 steps | 106 steps |
-| <img src="images/claude-sonnet-5-5-layout-042.webp" alt="claude-sonnet-5-5 on layout 42" width="140"> | <img src="images/claude-haiku-5-5-layout-042.webp" alt="claude-haiku-5-5 on layout 42" width="140"> | <img src="images/vla-jepa-layout-042.webp" alt="vla-jepa on layout 42" width="140"> | <img src="images/glm-5.3-flash-layout-042.webp" alt="glm-5.3-flash on layout 42" width="140"> | <img src="images/deepseek-v4.1-flash-layout-042.webp" alt="deepseek-v4.1-flash on layout 42" width="140"> | <img src="images/dm0.5-layout-042.webp" alt="dm0.5 on layout 42" width="140"> |
-| claude-sonnet-5-5 | claude-haiku-5-5 | vla-jepa | glm-5.3-flash | deepseek-v4.1-flash | dm0.5 |
-| 328 steps | 113 steps | 142 steps | 600 steps | 593 steps | 124 steps |
-| <img src="images/gpt-6-luna-layout-042.webp" alt="gpt-6-luna on layout 42" width="140"> | <img src="images/nemotron-3.5-super-vl-layout-042.webp" alt="nemotron-3.5-super-vl on layout 42" width="140"> | <img src="images/smolvla-layout-042.webp" alt="smolvla on layout 42" width="140"> |  |  |  |
-| gpt-6-luna | nemotron-3.5-super-vl | smolvla |  |  |  |
-| 79 steps | 600 steps | 600 steps |  |  |  |
+| <img src="images/claude-sonnet-5-5-layout-042.webp" alt="claude-sonnet-5-5 on layout 42" width="140"> | <img src="images/claude-haiku-5-5-layout-042.webp" alt="claude-haiku-5-5 on layout 42" width="140"> | <img src="images/vla-jepa-layout-042.webp" alt="vla-jepa on layout 42" width="140"> | <img src="images/wall-oss-0.5-layout-042.webp" alt="wall-oss-0.5 on layout 42" width="140"> | <img src="images/glm-5.3-flash-layout-042.webp" alt="glm-5.3-flash on layout 42" width="140"> | <img src="images/deepseek-v4.1-flash-layout-042.webp" alt="deepseek-v4.1-flash on layout 42" width="140"> |
+| claude-sonnet-5-5 | claude-haiku-5-5 | vla-jepa | wall-oss-0.5 | glm-5.3-flash | deepseek-v4.1-flash |
+| 328 steps | 113 steps | 142 steps | 133 steps | 600 steps | 593 steps |
+| <img src="images/dm0.5-layout-042.webp" alt="dm0.5 on layout 42" width="140"> | <img src="images/x-vla-layout-042.webp" alt="x-vla on layout 42" width="140"> | <img src="images/gpt-6-luna-layout-042.webp" alt="gpt-6-luna on layout 42" width="140"> | <img src="images/nemotron-3.5-super-vl-layout-042.webp" alt="nemotron-3.5-super-vl on layout 42" width="140"> | <img src="images/nat-vla-layout-042.webp" alt="nat-vla on layout 42" width="140"> | <img src="images/smolvla-layout-042.webp" alt="smolvla on layout 42" width="140"> |
+| dm0.5 | x-vla | gpt-6-luna | nemotron-3.5-super-vl | nat-vla | smolvla |
+| 124 steps | 600 steps | 79 steps | 600 steps | 600 steps | 600 steps |
 
 The trials behind the table, with each run's actions, transcripts and model calls, are in the [Hugging Face dataset](https://huggingface.co/datasets/drwahl/so101-block-stack-eval).
 

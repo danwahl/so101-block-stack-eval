@@ -37,6 +37,9 @@ POLICIES = {
     "smolvla": ("aff045fa3ec4ccdbaf54dcfabc7236b8dfa50dfb", "smolvla", 50),
     "dm05": ("756c1a8742ae77c682a5bed7e5da7681db4a4fab", "dm05", 25),
     "g05": ("c775559760ec1508a2aaf75633f7c7a866ca5520", "g05", 32),
+    "wall_oss_05": ("9c4fbbd61f9ea512b848ca0fb9f2a42e62c10196", "wall_oss_05", 20),
+    "xvla": ("cafbfd1295b26eb94158e77ef2d60d88e9cd804f", "xvla", 15),
+    "nat_vla": ("5b0e5797360ec07b996e898f49ca24e2c2924214", "nat_vla", 32),
 }
 # The lerobot policy types whose supports_rtc() is true.
 RTC_TYPES = {"pi0", "pi05", "smolvla"}
