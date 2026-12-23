@@ -8,7 +8,7 @@ authors:
 repository-code: "https://github.com/danwahl/so101-block-stack-eval"
 license: Apache-2.0
 version: 0.1.0
-date-released: 2026-10-14
+date-released: 2026-12-23
 keywords:
   - robotics
   - LLM agents
