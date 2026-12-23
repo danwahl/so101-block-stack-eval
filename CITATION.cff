@@ -4,7 +4,7 @@ title: "so101-block-stack-eval: LLM agents stacking blocks with a simulated SO-1
 type: software
 authors:
   - family-names: Wahl
-    given-names: Dan
+    given-names: Daniel
 repository-code: "https://github.com/danwahl/so101-block-stack-eval"
 license: Apache-2.0
 version: 0.1.0
