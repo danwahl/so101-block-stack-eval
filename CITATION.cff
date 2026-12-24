@@ -7,6 +7,7 @@ authors:
   - family-names: Wahl
     given-names: Daniel
 repository-code: "https://github.com/danwahl/so101-block-stack-eval"
+url: "https://danwahl.net/so101-block-stack-eval/"
 license: Apache-2.0
 version: 0.1.0
 date-released: 2026-12-23
